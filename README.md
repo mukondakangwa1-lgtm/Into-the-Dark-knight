@@ -1,6 +1,6 @@
 # Into the Dark Knight
 
-A **co-op survival FPS** built with **Godot 4** — inspired by Call of Duty, but with its own world: a place where modern military hardware meets ancient and alien technology, where zombies rise when the sun goes down, where the Nephilim came from other planets, and where angels sleep frozen in ice prisons beneath the Arctic.
+A **co-op survival FPS** built with **Godot 4** — inspired by Call of Duty, but with its own world: a place where a hidden war between angels, fallen angels, giant Nephilim and cosmic travellers shapes everything humanity believes. Zombies of many kinds haunt the night, the most powerful fallen angels lie frozen beneath the Arctic ice, and alien technology is the only thing that can kill them.
 
 > Story is being written together — see [docs/STORY.md]. It grows with every conversation.
 

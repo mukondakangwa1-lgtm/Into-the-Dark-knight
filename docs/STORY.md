@@ -26,6 +26,9 @@
 ✅ **CANON**
 - The game takes place on **Earth**, and eventually expands **beyond Earth**.
 - The world is fully explorable with many environments.
+- **Global from the start:** the campaign begins in one region but missions
+  span the globe — the player travels across continents as the conspiracy
+  unfolds. ❓ The exact starting region is still open.
 - The world is **not permanently dark**: there are peaceful, normal moments
   (daylight, rain, sunsets, clouds, ordinary towns, normal people, wildlife,
   calm forests, normal weather) that contrast with the darkness (storms,
@@ -113,6 +116,16 @@
 - He begins investigating: (1) his origin, (2) the fallen angels, (3) the
   Arctic, (4) the hidden rulers of Earth, (5) the supernatural world,
   (6) the alien connection.
+
+### The opening scene (Mission 1 canon)
+
+✅ **CANON**
+- **At night, at home.** A quiet night at home. Strange lights appear —
+  then something inhuman comes through. The first attack happens at night,
+  teaching the player (and the protagonist) that **night is dangerous**.
+- ❓ **OPEN:** exactly what comes through that night (fallen-angel agent?
+  Nephilim warrior? corrupted villagers?) and how the mother is involved.
+  The protagonist's name is ❓ **OPEN** (decided later).
 
 ### His goals (stages)
 
@@ -214,9 +227,13 @@
   causes create different zombie types: a whole zombie ecosystem with
   different origins, mutations, abilities, weaknesses, appearances, behaviors,
   and locations.
-- ❓ **OPEN:** what creates each type; whether some are supernatural,
-  biological, alien, experimental, or connected to the fallen angels; whether
-  humans can become zombies; whether there are zombie bosses.
+- **First zombie type established — Nephilim-made foot soldiers:** warriors
+  and villagers corrupted by **Nephilim blood rituals** — zombies used as a
+  weapon of the Nephilim armies. These are the zombies the player meets first
+  in Mission 1.
+- ❓ **OPEN:** the other zombie origins (supernatural curse, biological /
+  alien-tech lab leak, etc.) to be designed in later sessions; whether humans
+  can become zombies; whether there are zombie bosses.
 
 ---
 

@@ -123,9 +123,18 @@
 - **At night, at home.** A quiet night at home. Strange lights appear —
   then something inhuman comes through. The first attack happens at night,
   teaching the player (and the protagonist) that **night is dangerous**.
-- ❓ **OPEN:** exactly what comes through that night (fallen-angel agent?
-  Nephilim warrior? corrupted villagers?) and how the mother is involved.
-  The protagonist's name is ❓ **OPEN** (decided later).
+- **Home is a coastal village on the edge of the bottomless sea** — the sea
+  itself becomes part of the mystery from day one.
+- **The attack has two waves:** first the corrupted villagers
+  (Nephilim-made zombies) come through — then a single **fallen-angel agent**
+  appears: the one who knows what the protagonist is. A boss-like figure for
+  Mission 1.
+- **The mother is taken.** The attackers drag her away into the dark. She
+  survives (canon — she is never killed off), and his first goal becomes
+  getting her back.
+- **Loadout:** he starts with nothing. The house holds a **machete** and an
+  **old hunting rifle** — he must find them to survive.
+- The protagonist's name is ❓ **OPEN** (decided later).
 
 ### His goals (stages)
 

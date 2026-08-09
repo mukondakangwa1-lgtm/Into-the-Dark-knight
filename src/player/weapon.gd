@@ -5,18 +5,19 @@ extends Node3D
 
 signal ammo_changed(current: int, reserve: int)
 
-const DAMAGE := 25.0
-const RANGE := 300.0
-const FIRE_INTERVAL := 0.11
-const MAG_SIZE := 30
-const START_RESERVE := 90
-const RELOAD_TIME := 1.6
-const RECOIL_PITCH := 0.011
-const RECOIL_YAW := 0.004
-const SPREAD := 0.012
+var damage := 25.0
+var fire_range := 300.0
+var fire_interval := 0.11
+var mag_size := 30
+var start_reserve := 90
+var reload_time := 1.6
+var recoil_pitch := 0.011
+var recoil_yaw := 0.004
+var spread := 0.012
+var semi_auto := false
 
-var ammo_in_mag := MAG_SIZE
-var reserve := START_RESERVE
+var ammo_in_mag := 30
+var reserve := 90
 var is_reloading := false
 var can_fire := true
 var player: Player
@@ -27,12 +28,26 @@ var flash_timer: Timer
 var fire_timer: Timer
 
 
+## Re-tunes the weapon (e.g. into an old hunting rifle) before use.
+func configure(p_damage: float, p_mag: int, p_reserve: int, p_interval: float, \
+		p_reload: float, p_semi: bool, p_spread: float = 0.012) -> void:
+	damage = p_damage
+	mag_size = p_mag
+	start_reserve = p_reserve
+	fire_interval = p_interval
+	reload_time = p_reload
+	semi_auto = p_semi
+	spread = p_spread
+	ammo_in_mag = mag_size
+	reserve = start_reserve
+
+
 func setup(owner_player: Player) -> void:
 	player = owner_player
 	_build_gun()
 	fire_timer = Timer.new()
 	fire_timer.one_shot = true
-	fire_timer.wait_time = FIRE_INTERVAL
+	fire_timer.wait_time = fire_interval
 	fire_timer.timeout.connect(func() -> void: can_fire = true)
 	add_child(fire_timer)
 	flash_timer = Timer.new()
@@ -45,27 +60,29 @@ func setup(owner_player: Player) -> void:
 func try_fire() -> void:
 	if not can_fire or is_reloading or ammo_in_mag <= 0 or player == null:
 		return
+	if semi_auto and not Input.is_action_just_pressed("fire"):
+		return
 	can_fire = false
 	ammo_in_mag -= 1
 	fire_timer.start()
 	_shoot_hitscan()
 	_show_flash()
-	player.add_recoil(RECOIL_PITCH, randf_range(-RECOIL_YAW, RECOIL_YAW))
+	player.add_recoil(recoil_pitch, randf_range(-recoil_yaw, recoil_yaw))
 	ammo_changed.emit(ammo_in_mag, reserve)
 	if ammo_in_mag == 0:
 		start_reload()
 
 
 func start_reload() -> void:
-	if is_reloading or ammo_in_mag >= MAG_SIZE or reserve <= 0:
+	if is_reloading or ammo_in_mag >= mag_size or reserve <= 0:
 		return
 	is_reloading = true
 	if player != null and player.hud != null:
 		player.hud.set_reloading(true)
-	await get_tree().create_timer(RELOAD_TIME).timeout
+	await get_tree().create_timer(reload_time).timeout
 	if not is_instance_valid(self):
 		return
-	var needed := MAG_SIZE - ammo_in_mag
+	var needed := mag_size - ammo_in_mag
 	var take := mini(needed, reserve)
 	ammo_in_mag += take
 	reserve -= take
@@ -79,10 +96,10 @@ func _shoot_hitscan() -> void:
 	var cam := player.camera
 	var space := get_world_3d().direct_space_state
 	var forward := -cam.global_transform.basis.z
-	forward = forward.rotated(cam.global_transform.basis.x, randf_range(-SPREAD, SPREAD))
-	forward = forward.rotated(cam.global_transform.basis.y, randf_range(-SPREAD, SPREAD))
+	forward = forward.rotated(cam.global_transform.basis.x, randf_range(-spread, spread))
+	forward = forward.rotated(cam.global_transform.basis.y, randf_range(-spread, spread))
 	var from := cam.global_position
-	var to := from + forward * RANGE
+	var to := from + forward * fire_range
 	var query := PhysicsRayQueryParameters3D.create(from, to)
 	var exclude: Array[RID] = []
 	exclude.append(player.get_rid())

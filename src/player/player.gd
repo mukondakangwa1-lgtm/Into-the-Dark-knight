@@ -27,10 +27,13 @@ var spawn_point := Vector3.ZERO
 
 var camera: Camera3D
 var weapon: Weapon
+var melee: MeleeWeapon
 var flashlight: SpotLight3D
 var gun_rig: Node3D
 var collision_shape: CollisionShape3D
 var capsule_shape: CapsuleShape3D
+var active_index := 1
+var rifle_unlocked := true
 
 var yaw := 0.0
 var pitch := 0.0
@@ -80,6 +83,10 @@ func _build_rig() -> void:
 	weapon.setup(self)
 	gun_rig.add_child(weapon)
 
+	melee = MeleeWeapon.new()
+	melee.setup(self)
+	gun_rig.add_child(melee)
+
 
 func setup(hud_node: Hud, spawn: Vector3) -> void:
 	hud = hud_node
@@ -107,9 +114,16 @@ func _physics_process(delta: float) -> void:
 
 func _handle_actions() -> void:
 	if Input.is_action_pressed("fire"):
-		weapon.try_fire()
+		if active_index == 0:
+			melee.try_fire()
+		else:
+			weapon.try_fire()
 	if Input.is_action_just_pressed("reload"):
 		weapon.start_reload()
+	if Input.is_action_just_pressed("slot_1"):
+		_switch_to(0)
+	if Input.is_action_just_pressed("slot_2"):
+		_switch_to(1)
 	if Input.is_action_just_pressed("flashlight"):
 		flashlight.visible = not flashlight.visible
 	if Input.is_action_just_pressed("crouch"):
@@ -183,6 +197,37 @@ func _input(event: InputEvent) -> void:
 func add_recoil(pitch_amount: float, yaw_amount: float) -> void:
 	recoil_pitch += pitch_amount
 	recoil_yaw += yaw_amount
+
+
+func _switch_to(index: int) -> void:
+	if index == 1 and not rifle_unlocked:
+		return
+	if index == 0 and not melee.visible:
+		return
+	active_index = index
+	melee.visible = active_index == 0
+	weapon.visible = active_index == 1
+
+
+## Sets the loadout the player begins a mission with.
+func set_start_loadout(with_machete: bool, with_rifle: bool) -> void:
+	melee.visible = with_machete
+	rifle_unlocked = with_rifle
+	weapon.visible = with_rifle
+	active_index = 1 if with_rifle else 0
+
+
+func give_machete() -> void:
+	melee.visible = true
+	if not rifle_unlocked:
+		active_index = 0
+
+
+func set_rifle_unlocked(unlocked: bool) -> void:
+	rifle_unlocked = unlocked
+	weapon.visible = unlocked and active_index == 1
+	if unlocked:
+		weapon.ammo_changed.emit(weapon.ammo_in_mag, weapon.reserve)
 
 
 func take_damage(dmg: float, _hit_point: Vector3 = Vector3.ZERO, _is_headshot := false) -> void:

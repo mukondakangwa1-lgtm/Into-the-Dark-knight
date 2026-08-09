@@ -12,11 +12,24 @@
 - HUD (crosshair, health, ammo, kills, phase, damage flash, death overlay)
 - Pause menu + main menu
 
-## 🔜 M1 — Story intro & first mission
-- Needs story answers (docs/STORY.md)
-- Mission framework (objectives, waypoints, start/end triggers)
-- First playable mission based on the story
-- Intro cinematic / briefing screen
+## ✅ M1 — Mission 1: "The Night Comes" (Build 0.2, done)
+- Mission framework: objectives, interact prompts, subtitles, wave flow,
+  mission-complete screen
+- Coastal village on the edge of the bottomless sea (house interior,
+  village huts, dock, sea, strange light over the water)
+- **Corrupted villagers** — Nephilim-made zombies (blood-ritual brand,
+  faster/tougher variant)
+- **Fallen-angel agent** — boss-like figure: invulnerable, staggers,
+  takes the mother into the dark (scripted scene)
+- Loadout quest: find the machete, then the old hunting rifle
+  (semi-auto, 6 rounds, high damage)
+- Machete melee weapon (V), weapon switching (1 / 2)
+- Mother NPC with dialogue; subtitles; night-only mission
+
+## 🔜 M2 — Story beats & mission framework expansion
+- Intro cinematic / briefing screens per mission
+- Mission 2 (next story chapter — needs story answers)
+- Objective waypoints / markers
 
 ## 🔜 M2 — Arsenal
 - Pistol, shotgun, sniper, melee; weapon switching (1/2 keys)

@@ -4,19 +4,25 @@ A **co-op survival FPS** built with **Godot 4** — inspired by Call of Duty, bu
 
 > Story is being written together — see [docs/STORY.md]. It grows with every conversation.
 
-## Current status — Build 0.1 (playable prototype)
+## Current status — Build 0.2 (playable prototype + Mission 1)
 
+**Campaign:**
+✅ **Mission 1 — "The Night Comes"**: a coastal village on the edge of the
+   bottomless sea. Find the machete, grab the old hunting rifle, hold the
+   house against the corrupted villagers — and face the fallen-angel agent
+   who came for your mother.
+
+**Core systems:**
 ✅ First-person movement: WASD, sprint, crouch, jump, mouse look, head bob, FOV kick
-✅ Hitscan assault rifle: auto fire, recoil, spread, reload, ammo counter
+✅ Weapons: hunting rifle (semi-auto), assault rifle (auto), machete melee (V), switching (1/2)
 ✅ Flashlight (toggle with **F**) — essential when night falls
-✅ Full day/night cycle (~4 min): sun, moon, sky, fog, real darkness at night
-✅ Town + bush test range with street lamps that switch on at dusk
-✅ Zombies that spawn at night and hunt you — headshots deal double damage
-✅ HUD: crosshair, health, ammo, kills, time-of-day, damage flash
-✅ Pause menu (ESC), death & respawn, main menu
+✅ Full day/night cycle: sun, moon, sky, fog, real darkness at night
+✅ Zombie variants: shamblers (test range) + corrupted villagers (Nephilim-made)
+✅ HUD: crosshair, health, ammo, kills, objectives, subtitles, interact prompts
+✅ Pause menu (ESC), death & respawn, main menu, mission-complete screen
 
 ❌ Co-op (2–4 players) — planned, uses Godot's built-in multiplayer
-❌ Campaign missions, horde mode, PvP — planned, see [docs/ROADMAP.md]
+❌ More campaign missions, horde mode, PvP — planned, see [docs/ROADMAP.md]
 
 ## How to run (your Dell with Linux Mint)
 
@@ -39,6 +45,9 @@ The project uses the GL Compatibility renderer, so it runs on any GPU, including
 | LMB | Fire |
 | R | Reload |
 | F | Flashlight |
+| V | Melee (machete) |
+| E | Interact (pick up weapons) |
+| 1 / 2 | Switch weapon |
 | ESC | Pause / menu |
 
 ## Project layout
@@ -49,15 +58,18 @@ icon.svg
 src/
   core/input_manager.gd   registers all input actions (in code, version-proof)
   player/player.gd        FPS controller (camera, movement, health, flashlight)
-  player/weapon.gd        hitscan assault rifle
-  enemies/zombie.gd       night-hunting enemy
+  player/weapon.gd        hitscan rifle (configurable: auto / semi-auto)
+  player/melee_weapon.gd  machete melee attack
+  enemies/zombie.gd       enemy base: shambler + corrupted variants
   world/day_night.gd      sun/moon/sky/fog cycle driver
-  world/test_range.gd     demo level builder (town + bush)
-  ui/hud.gd               crosshair, health, ammo, pause menu
+  world/test_range.gd     free-play demo level (town + bush)
+  world/mission1.gd       Mission 1 — "The Night Comes" (coastal village)
+  ui/hud.gd               crosshair, health, ammo, objectives, subtitles, menus
   ui/main_menu.gd         title screen
 scenes/
   main_menu.tscn
   levels/test_range.tscn
+  levels/mission1.tscn
 assets/                  models / textures / audio / fonts (future)
 docs/                    STORY.md, ROADMAP.md
 ```

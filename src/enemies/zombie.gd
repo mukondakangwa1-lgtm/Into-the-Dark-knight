@@ -5,14 +5,16 @@ extends CharacterBody3D
 
 signal died(zombie: Zombie)
 
-const SPEED := 3.0
-const SPRINT_SPEED := 4.2
-const MAX_HP := 70.0
 const ATTACK_RANGE := 1.9
 const ATTACK_COOLDOWN := 1.1
-const ATTACK_DAMAGE := 12.0
 
-var hp := MAX_HP
+var speed := 3.0
+var sprint_speed := 4.2
+var max_hp := 70.0
+var attack_damage := 12.0
+
+var variant := "shambler"
+var hp := 70.0
 var target: Player
 var can_attack := true
 var is_dead := false
@@ -22,11 +24,23 @@ var body_material: StandardMaterial3D
 var head_material: StandardMaterial3D
 
 
+## "shambler" (test range) or "corrupted" (Nephilim-made villager).
+func set_variant(kind: String) -> void:
+	variant = kind
+
+
 func setup(player: Player) -> void:
 	target = player
 
 
 func _ready() -> void:
+	add_to_group("enemies")
+	if variant == "corrupted":
+		speed = 3.5
+		sprint_speed = 4.8
+		max_hp = 85.0
+		attack_damage = 14.0
+		hp = max_hp
 	_build_body()
 
 
@@ -39,11 +53,17 @@ func _build_body() -> void:
 	col.position.y = 0.875
 	add_child(col)
 
+	var skin_color := Color(0.34, 0.4, 0.24)
+	var head_color := Color(0.48, 0.53, 0.33)
+	if variant == "corrupted":
+		skin_color = Color(0.46, 0.42, 0.38)
+		head_color = Color(0.52, 0.47, 0.42)
+
 	body_material = StandardMaterial3D.new()
-	body_material.albedo_color = Color(0.34, 0.4, 0.24)
+	body_material.albedo_color = skin_color
 	body_material.roughness = 1.0
 	head_material = StandardMaterial3D.new()
-	head_material.albedo_color = Color(0.48, 0.53, 0.33)
+	head_material.albedo_color = head_color
 	head_material.roughness = 0.9
 
 	var body := MeshInstance3D.new()
@@ -90,6 +110,32 @@ func _build_body() -> void:
 		eye.position = Vector3(side * 0.09, 1.68, -0.19)
 		add_child(eye)
 
+	if variant == "corrupted":
+		var cloth_mat := StandardMaterial3D.new()
+		cloth_mat.albedo_color = Color(0.16, 0.1, 0.08)
+		cloth_mat.roughness = 1.0
+		var cloth := MeshInstance3D.new()
+		var cloth_mesh := BoxMesh.new()
+		cloth_mesh.size = Vector3(0.52, 0.55, 0.3)
+		cloth.mesh = cloth_mesh
+		cloth.material_override = cloth_mat
+		cloth.position = Vector3(0, 1.05, -0.08)
+		add_child(cloth)
+
+		var brand_mat := StandardMaterial3D.new()
+		brand_mat.albedo_color = Color(0.9, 0.05, 0.05)
+		brand_mat.emission_enabled = true
+		brand_mat.emission = Color(1.0, 0.1, 0.05)
+		brand_mat.emission_energy_multiplier = 3.0
+		var brand := MeshInstance3D.new()
+		var brand_mesh := SphereMesh.new()
+		brand_mesh.radius = 0.06
+		brand_mesh.height = 0.12
+		brand.mesh = brand_mesh
+		brand.material_override = brand_mat
+		brand.position = Vector3(0, 1.08, -0.32)
+		add_child(brand)
+
 
 func _physics_process(delta: float) -> void:
 	if is_dead or is_despawned or not is_instance_valid(target):
@@ -102,10 +148,10 @@ func _physics_process(delta: float) -> void:
 	to_target.y = 0.0
 	var dist := to_target.length()
 	if dist > ATTACK_RANGE:
-		var speed := SPRINT_SPEED if dist > 12.0 else SPEED
+		var move_speed := sprint_speed if dist > 12.0 else speed
 		var dir := to_target / maxf(dist, 0.001)
-		velocity.x = dir.x * speed
-		velocity.z = dir.z * speed
+		velocity.x = dir.x * move_speed
+		velocity.z = dir.z * move_speed
 		if dist > 0.1:
 			look_at(Vector3(target.global_position.x, global_position.y, target.global_position.z))
 	else:
@@ -113,7 +159,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0.0
 		if can_attack:
 			can_attack = false
-			target.take_damage(ATTACK_DAMAGE)
+			target.take_damage(attack_damage)
 			_attack_again()
 	velocity.y -= 9.8 * delta
 	move_and_slide()

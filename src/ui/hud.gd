@@ -8,12 +8,17 @@ var health_label: Label
 var ammo_label: Label
 var phase_label: Label
 var kills_label: Label
+var objective_label: Label
 var reload_label: Label
 var message_label: Label
+var subtitle_label: Label
+var interact_label: Label
 var death_label: Label
 var damage_vignette: ColorRect
 var pause_overlay: Control
+var complete_overlay: Control
 var message_timer: Timer
+var subtitle_timer: Timer
 
 
 func _ready() -> void:
@@ -25,11 +30,17 @@ func _ready() -> void:
 	_build_labels(root)
 	_build_vignette(root)
 	_build_pause_menu(root)
+	_build_complete_overlay(root)
 	message_timer = Timer.new()
 	message_timer.one_shot = true
 	message_timer.wait_time = 4.0
 	message_timer.timeout.connect(func() -> void: message_label.visible = false)
 	add_child(message_timer)
+
+	subtitle_timer = Timer.new()
+	subtitle_timer.one_shot = true
+	subtitle_timer.timeout.connect(func() -> void: subtitle_label.visible = false)
+	add_child(subtitle_timer)
 
 
 func _build_crosshair(root: Control) -> void:
@@ -99,6 +110,19 @@ func _build_labels(root: Control) -> void:
 	phase_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.55))
 	root.add_child(phase_label)
 
+	objective_label = Label.new()
+	objective_label.text = ""
+	objective_label.add_theme_font_size_override("font_size", 20)
+	objective_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	objective_label.anchor_left = 0.5
+	objective_label.anchor_right = 0.5
+	objective_label.offset_left = -420.0
+	objective_label.offset_right = 420.0
+	objective_label.offset_top = 58.0
+	objective_label.offset_bottom = 92.0
+	objective_label.add_theme_color_override("font_color", Color(0.9, 0.92, 1.0))
+	root.add_child(objective_label)
+
 	ammo_label = Label.new()
 	ammo_label.text = "30 / 90"
 	ammo_label.add_theme_font_size_override("font_size", 30)
@@ -125,6 +149,38 @@ func _build_labels(root: Control) -> void:
 	reload_label.offset_bottom = 130.0
 	reload_label.visible = false
 	root.add_child(reload_label)
+
+	subtitle_label = Label.new()
+	subtitle_label.text = ""
+	subtitle_label.add_theme_font_size_override("font_size", 22)
+	subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle_label.anchor_left = 0.5
+	subtitle_label.anchor_right = 0.5
+	subtitle_label.anchor_top = 1.0
+	subtitle_label.anchor_bottom = 1.0
+	subtitle_label.offset_left = -520.0
+	subtitle_label.offset_right = 520.0
+	subtitle_label.offset_top = -230.0
+	subtitle_label.offset_bottom = -190.0
+	subtitle_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.55))
+	subtitle_label.visible = false
+	root.add_child(subtitle_label)
+
+	interact_label = Label.new()
+	interact_label.text = ""
+	interact_label.add_theme_font_size_override("font_size", 20)
+	interact_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	interact_label.anchor_left = 0.5
+	interact_label.anchor_right = 0.5
+	interact_label.anchor_top = 0.5
+	interact_label.anchor_bottom = 0.5
+	interact_label.offset_left = -360.0
+	interact_label.offset_right = 360.0
+	interact_label.offset_top = 130.0
+	interact_label.offset_bottom = 168.0
+	interact_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
+	interact_label.visible = false
+	root.add_child(interact_label)
 
 	message_label = Label.new()
 	message_label.text = ""
@@ -156,7 +212,7 @@ func _build_labels(root: Control) -> void:
 
 	var help := Label.new()
 	help.text = "WASD move · Shift sprint · Ctrl crouch · Space jump\n" \
-		+ "LMB fire · R reload · F flashlight · ESC pause"
+		+ "LMB fire · R reload · F flashlight · V melee · E interact · ESC pause"
 	help.add_theme_font_size_override("font_size", 15)
 	help.add_theme_color_override("font_color", Color(1, 1, 1, 0.6))
 	help.anchor_left = 0.0
@@ -218,6 +274,49 @@ func _build_pause_menu(root: Control) -> void:
 	vbox.add_child(menu)
 
 
+func _build_complete_overlay(root: Control) -> void:
+	complete_overlay = Control.new()
+	complete_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	complete_overlay.visible = false
+	root.add_child(complete_overlay)
+
+	var bg := ColorRect.new()
+	bg.color = Color(0, 0, 0, 0.8)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	complete_overlay.add_child(bg)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	complete_overlay.add_child(center)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 18)
+	center.add_child(vbox)
+
+	var title := Label.new()
+	title.name = "Title"
+	title.text = "MISSION COMPLETE"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 46)
+	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
+	vbox.add_child(title)
+
+	var subtitle := Label.new()
+	subtitle.name = "CompleteSubtitle"
+	subtitle.text = ""
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	subtitle.add_theme_font_size_override("font_size", 20)
+	vbox.add_child(subtitle)
+
+	var continue_btn := Button.new()
+	continue_btn.text = "BACK TO MAIN MENU"
+	continue_btn.custom_minimum_size = Vector2(280, 52)
+	continue_btn.add_theme_font_size_override("font_size", 20)
+	continue_btn.pressed.connect(_back_to_menu)
+	vbox.add_child(continue_btn)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		_toggle_pause()
@@ -245,6 +344,36 @@ func set_health(current: float, _maximum: float) -> void:
 
 func set_ammo(current: int, remaining: int) -> void:
 	ammo_label.text = "%d / %d" % [current, remaining]
+
+
+func set_ammo_hidden(hidden: bool) -> void:
+	ammo_label.visible = not hidden
+
+
+func set_objective(text: String) -> void:
+	objective_label.text = text
+
+
+func set_interact_hint(text: String) -> void:
+	interact_label.text = text
+	interact_label.visible = text != ""
+
+
+func show_subtitle(text: String, duration: float) -> void:
+	subtitle_label.text = text
+	subtitle_label.visible = true
+	subtitle_timer.wait_time = duration
+	subtitle_timer.start()
+
+
+func show_mission_complete(title_text: String, subtitle_text: String) -> void:
+	get_tree().paused = true
+	complete_overlay.visible = true
+	var title: Label = complete_overlay.get_node("CenterContainer/VBoxContainer/Title")
+	title.text = title_text
+	var subtitle: Label = complete_overlay.get_node("CenterContainer/VBoxContainer/CompleteSubtitle")
+	subtitle.text = subtitle_text
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
 func set_phase(phase_name: String) -> void:

@@ -57,10 +57,17 @@ func _build_ui() -> void:
 	vbox.add_theme_constant_override("separation", 16)
 	center.add_child(vbox)
 
+	var mission := Button.new()
+	mission.text = "MISSION 1 — THE NIGHT COMES"
+	mission.custom_minimum_size = Vector2(340, 54)
+	mission.add_theme_font_size_override("font_size", 22)
+	mission.pressed.connect(_start_mission1)
+	vbox.add_child(mission)
+
 	var start := Button.new()
-	start.text = "START DEMO — TEST RANGE"
+	start.text = "TEST RANGE — FREE PLAY"
 	start.custom_minimum_size = Vector2(340, 54)
-	start.add_theme_font_size_override("font_size", 22)
+	start.add_theme_font_size_override("font_size", 20)
 	start.pressed.connect(_start_demo)
 	vbox.add_child(start)
 
@@ -90,6 +97,11 @@ func _build_ui() -> void:
 	version.offset_top = -40.0
 	version.offset_bottom = -16.0
 	add_child(version)
+
+
+func _start_mission1() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/levels/mission1.tscn")
 
 
 func _start_demo() -> void:

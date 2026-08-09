@@ -15,6 +15,7 @@ func _ready() -> void:
 	_add_key("reload", KEY_R)
 	_add_key("flashlight", KEY_F)
 	_add_key("interact", KEY_E)
+	_add_key("melee", KEY_V)
 	_add_key("pause", KEY_ESCAPE)
 	_add_key("slot_1", KEY_1)
 	_add_key("slot_2", KEY_2)

@@ -9,7 +9,9 @@ signal phase_changed(phase: int)
 enum Phase { DAWN, DAY, DUSK, NIGHT }
 
 const PHASE_NAMES := ["DAWN", "DAY", "DUSK", "NIGHT"]
-const CYCLE_SECONDS := 240.0
+
+@export var start_cycle_time := 0.32
+@export var cycle_seconds := 240.0
 
 var sun: DirectionalLight3D
 var moon: DirectionalLight3D
@@ -21,6 +23,7 @@ var current_phase := Phase.DAY
 
 
 func _ready() -> void:
+	cycle_time = start_cycle_time
 	_build_environment()
 	_update_sky(0.0)
 
@@ -59,7 +62,7 @@ func _build_environment() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	cycle_time = fmod(cycle_time + delta / CYCLE_SECONDS, 1.0)
+	cycle_time = fmod(cycle_time + delta / cycle_seconds, 1.0)
 	_update_sky(delta)
 
 

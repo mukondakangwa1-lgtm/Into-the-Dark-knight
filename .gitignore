@@ -1,0 +1,10 @@
+# Godot 4 cache / imports
+.godot/
+
+# OS junk
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Editor backups
+*.orig
